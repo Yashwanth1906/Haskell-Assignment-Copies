@@ -92,7 +92,7 @@ The exam will be two hours.
 
 The slides and assignments will be distributed via this repository. The videos
 themselves are all visible via 
-[this link](https://teaching.well-typed.com/courses/intro/).
+[this link](https://teaching.well-typed.com/courses/intro-juspay/).
 You need to be logged into the Well-Typed Gitlab to access it.
 
 The site contains an overview of the course structure, and all the individual numbered

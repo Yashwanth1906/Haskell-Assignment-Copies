@@ -749,4 +749,3 @@ main = error "TODO"
 -- - Try to implement an algorithm for playing the game. Such algorithms
 -- are given on the Wikipedia page. Modify the game so that the computer
 -- can play against itself, and print a log of the game.
-

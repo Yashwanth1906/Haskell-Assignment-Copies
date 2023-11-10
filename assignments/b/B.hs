@@ -548,4 +548,3 @@ follow = error "TODO: implement follow"
 
 search :: Eq a => a -> Tree a -> Maybe Path
 search = error "TODO: implement search"
-

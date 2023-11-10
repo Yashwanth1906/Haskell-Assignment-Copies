@@ -176,4 +176,3 @@ sortDescending = error "TODO: define sortDescending using sortBy"
 
 sortSnds :: Ord b => [(a,b)] -> [(a,b)]
 sortSnds = error "TODO: define sortSnds using sortBy"
-

@@ -89,7 +89,7 @@ data NonEmpty a = a :| [a]
   deriving Show
 
 head = error "TODO: define head, give a type signature"
-tail = error "TODO: define tail, give a type siganture"
+tail = error "TODO: define tail, give a type signature"
 
 -- Task D-4.
 --

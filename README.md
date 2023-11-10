@@ -17,7 +17,7 @@ You will be expected to
   self-test questions,
 
 - work on course assignments on your own, writing Haskell code,
-  and submit them via Gitlab; there are multiple blocks of
+  and submit them via GitLab; there are multiple blocks of
   assignments, with deadlines for each of them, and you will receive
   individual feedback on these assignments,
 
@@ -93,7 +93,7 @@ The exam will be two hours.
 The slides and assignments will be distributed via this repository. The videos
 themselves are all visible via 
 [this link](https://teaching.well-typed.com/courses/intro-juspay/).
-You need to be logged into the Well-Typed Gitlab to access it.
+You need to be logged into the Well-Typed GitLab to access it.
 
 The site contains an overview of the course structure, and all the individual numbered
 videos. It also shows at which point in the course you are supposed to work on the
@@ -147,7 +147,7 @@ file should be committed.
 
 When you open a merge request a CI pipeline will run on your
 branch. It consists of three stages: prepare, check and test.
-You can see their status on your merge request page (see *Pipielines* tab).
+You can see their status on your merge request page (see *Pipelines* tab).
 If all stages pass (are green), then you are all good
 (though you will still be graded and received individual feedback on style).
 

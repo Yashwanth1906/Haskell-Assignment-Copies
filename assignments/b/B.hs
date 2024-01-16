@@ -87,7 +87,7 @@ mkMonth = error "TODO: define mkMonth"
 
 -- Task B-3.
 --
--- Define a function 'mapMaybe' the maps a function over
+-- Define a function 'mapMaybe' that maps a function over
 -- a 'Maybe' value.
 --
 -- Examples:
@@ -140,8 +140,8 @@ pairMaybe = error "TODO: define pairMaybe"
 -- fail, then the result is 'Nothing'.
 --
 -- NOTE: This function is available in the libraries
--- in more general form under the name 'liftA2',
--- but you're supposed to defined it here from scratch
+-- in a more general form under the name 'liftA2',
+-- but you're supposed to define it here from scratch
 -- using pattern matching.
 --
 -- Examples:
@@ -548,4 +548,3 @@ follow = error "TODO: implement follow"
 
 search :: Eq a => a -> Tree a -> Maybe Path
 search = error "TODO: implement search"
-

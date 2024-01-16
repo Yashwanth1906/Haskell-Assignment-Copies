@@ -151,7 +151,7 @@ concat = error "TODO: implement concat as a fold"
 --
 -- You can observe this by (temporarily!) removing the strictness
 -- annotations from the 'Pos' type and running the final test case
--- for 'goDirs'. It should still succeed, but have noticable memory
+-- for 'goDirs'. It should still succeed, but have noticeable memory
 -- use.
 --
 -- Examples:

@@ -50,7 +50,7 @@ import Text.Read
 -- Guess 5:  5 4 1 1   score: 2 black, 2 white
 -- Guess 6:  5 1 1 4   score: 4 black, 0 white
 --
--- If the game is played as an interactive Haskell program, it coud look at
+-- If the game is played as an interactive Haskell program, it could look as
 -- follows:
 --
 -- ? 2 2 3 3
@@ -749,4 +749,3 @@ main = error "TODO"
 -- - Try to implement an algorithm for playing the game. Such algorithms
 -- are given on the Wikipedia page. Modify the game so that the computer
 -- can play against itself, and print a log of the game.
-

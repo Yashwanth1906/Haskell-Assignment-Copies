@@ -216,4 +216,3 @@ evalProgram = error "TODO: define evalProgram"
 
 evalExpr :: Expr -> State Env Int
 evalExpr = error "TODO: define evalExpr"
-

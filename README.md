@@ -8,7 +8,7 @@ hours) per day on this course!
 You will be expected to
 
 - follow pre-recorded videos on your own, introducing various
-  Haskell topics, according to a timetable (see below),
+  Haskell topics,
 
 - try to answer self-test exercises associated with the videos,
 

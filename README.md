@@ -12,18 +12,16 @@ You will be expected to
 
 - try to answer self-test exercises associated with the videos,
 
-- self-report your progress every day on the Slack channel,
-  and/or ask questions you might have regarding the videos and
-  self-test questions,
+- ask questions you might have regarding the videos and
+  self-test questions on the Slack channel,
 
 - work on course assignments on your own, writing Haskell code,
-  and submit them via GitLab; there are multiple blocks of
+  and [submit them][#submitting-assignments]; there are multiple blocks of
   assignments, with deadlines for each of them, and you will receive
   individual feedback on these assignments,
 
-- attend scheduled video calls where we discuss the course topics,
-  you might present solutions to some of the assignments, and
-  we can answer further questions,
+- attend scheduled Q&A video calls where we can answer further questions,
+  you might present solutions to some of the assignments, discuss some self-test questions.
 
 - write a final exam (remotely), where you again
   will have to write and submit some Haskell code, which will
@@ -32,14 +30,16 @@ You will be expected to
 Any feedback on this format or other aspects
 of the course is welcome at all times!
 
+Please do not use ChatGPT, copilot or anything similar during the course. The
+course is designed to teach you fundamental concepts of Haskell language so
+that you can later learn more specific things by yourself. Using LLMs
+undermines that purpose. Moreover ChatGPT can be inaccurate or plainly wrong
+about Haskell and without your own background knowledge you may not be
+able to verify its answers.
+
 ## Evaluation
 
 Evaluation will be based on the following criteria:
-
-- Regular self-reporting on the slack channel every day for the
-  duration of the course, listing progress and potential questions.
-
-- Regular attendance of the calls.
 
 - Interactions via Slack and during the calls. The more questions
   you ask, the better.
@@ -52,46 +52,9 @@ Evaluation will be based on the following criteria:
 
 - Performance in the final exam.
 
-## Timetable for videos and assignments
-
-Daily Q&A sessions will focus on specific parts of the videos.
-The topic of each call will be generally announced on Slack
-before the meetings, but unless there is a specific need
-it will be:
-
-| Weekday   | Topic    |
-|-----------|----------|
-| Monday    | Part 1&2 |
-| Tuesday   | Part 3&4 |
-| Wednesday | Part 5&6 |
-| Thursday  | Part 1&2 |
-| Friday    | Part 3&4 |
-
-You should submit assignments at your own pace, but bear in
-mind that the course is designed to take two to three weeks
-of your time. This means that you submit assignment every second
-day. For you reference, here is a typical/expected
-number of days since you start the course to submit assignments:
-
-| Assignment | Days since start date |
-|------------|-----------------------|
-| A          | 2 days                |
-| B          | 4 days                |
-| C          | 6 days                |
-| D          | 8 days                |
-| E          | 10 days               |
-| F          | 13 days               |
-| X          | 15 days               |
-
-Calls will usually be about 60-90 minutes, depending on the amount of
-questions and discussions. Please try to join the calls on time.
-
-The exam will be two hours.
-
 ## Videos
 
-The slides and assignments will be distributed via this repository. The videos
-themselves are all visible via 
+The videos are all visible via 
 [this link](https://teaching.well-typed.com/courses/intro-juspay/).
 You need to be logged into the Well-Typed GitLab to access it.
 
@@ -113,8 +76,10 @@ course:
 
 - The `assignments` directory contains the reference version of
   the various assignment sets.
-- The `demo` directory contains additional code we may develop
-  during calls.
+- The `notes` directory where you can put your own notes.
+- The `tests` directory contains some basic tests for most of the
+  assignment tasks. Keep in mind that we do not disclose a full test suite --
+  more tests will be run in CI.
 
 ## Slack
 
@@ -131,40 +96,80 @@ Please look [here][Setup] for detailed instructions.
 
 ## Submitting assignments
 
-Submit assignments by creating a branch in the repository and creating a merge
-request. Each time you create a new branch for your solution start from the
-*main* branch. Please name your branch with your `assignment`, e.g.
-`assignment-a` for assignment A, `assignment-b` for assignment B, etc.
+In order to work on assignments you should clone this repository
+into your local computer. The "clone" button above hints on the
+correct instruction. If you are not sure how to do that, please consult
+gitlab documentation.
 
-Before making merge request please make sure that your branch contains all most
-recent changes from the main branch, either by rebasing (if you did not yet
-pushed your branch) or merging (otherwise).
+When you are ready to do assignment, follow these steps:
 
-In your branch you should modify
-only one file: corresponding to the assignment you are currently
-submitting. E.g., when submitting assignment C, only `assignments/c/C.hs`
-file should be committed.
+- in cloned repository on your local computer, make sure that you are
+  one the main branch and you fetched all changes:
 
-When you open a merge request a CI pipeline will run on your
-branch. It consists of three stages: prepare, check and test.
-You can see their status on your merge request page (see *Pipelines* tab).
-If all stages pass (are green), then you are all good
-(though you will still be graded and received individual feedback on style).
+  ```
+  git switch main && git pull --rebase
+  ```
 
-If the first stage *prepare* fail let us know on Slack
-channel -- that is something that should not happen.
+- create a new branch for assignment:
 
-If the second stage *check* fails you likely did not followed
-instructions on assignment submission: either main branch contains
-newer changes or you submitted more than one assignment. Please 
-check details of your failed pipeline, check the *Tests* tab to see 
-which tests failed. Consult test details for further help.
+  ```
+  git checkout -b assignment-a  # or assignment-b, etc. for subsequent assignments.
+  ```
 
-If you still don't know why your *check* stage failed, 
-let us know on Slack.
+For each assignment you should create a separate branch.
 
-Finally, if the third stage *test* fails then likely part of
-your solution is wrong. Again, you can check the *Tests* tab 
-of detailed view of the pipeline to see which tests failed and why.
+That is important to always create an assignment branch from the current main branch!
+Otherwise, you may get not so obvious merge conflicts.
 
-[Setup]: https://teaching.well-typed.com/courses/intro/setup.html
+In your branch you should modify only one file: corresponding to the assignment
+you are currently submitting. E.g., when submitting assignment C, only
+`assignments/c/C.hs` file should be committed.
+
+When you are done with the assignment, make sure that you commit all changes
+you made (you may split your work into one or many commits) and push that
+branch upstream:
+
+```
+git push
+```
+
+Depending on your local git configuration, above command may fail if there is
+no remote branch yet. But in that case it prints you what command you should
+use to push and create remote branch. Just read the message and follow instructions.
+
+After you push branch, open this repository on gitlab. There will likely
+be a banner saying that you just pushed a branch and perhaps you want to create
+a merge request, with an active link to do so. Otherwise, you can [create
+merge request manually][making-mr].
+
+Do not assign anyone to the created merge request. We will be noticed about
+any open and unassigned merge requests in our system and will soon assign
+one of us to review your assignment.
+
+When you open a merge request a CI pipeline will run on your branch. It
+consists of two stages: check and test. You can see their status on your merge
+request page (see *Pipelines* tab). If all stages pass (are green) that is
+good, but keep in mind that we may still ask you to improve certain things --
+like in real life, not only getting the answer right is important, but also a
+method used must be appropriate and the code should be clean and
+understandable.
+
+If the stage *check* fails you likely did not followed instructions on
+assignment submission: either main branch contains newer changes or you
+submitted more than one assignment. Please check details of your failed
+pipeline. If you still don't know why your *check* stage failed, let us know on
+Slack.
+
+If the stage *test* fails then likely part of your solution is wrong. Again,
+you can click on a failed job to see detailed output of what went wrong. Keep
+in mind that the error may not be in a very last line -- read carefully what is
+written there.
+
+It takes us typically around two work days to provide you feedback on your
+assignment. During holiday season or periods when we have much higher number of
+active participants, it may take us a bit more time to go through assignments.
+Your solution will either be merged or we may ask you to make some changes
+before.
+
+[Setup]: https://teaching.well-typed.com/courses/intro-juspay/setup.html
+[making-mr]: https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/

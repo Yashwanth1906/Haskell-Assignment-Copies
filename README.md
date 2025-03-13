@@ -16,7 +16,7 @@ You will be expected to
   self-test questions on the Slack channel,
 
 - work on course assignments on your own, writing Haskell code,
-  and [submit them][#submitting-assignments]; there are multiple blocks of
+  and [submit them](#submitting-assignments); there are multiple blocks of
   assignments, with deadlines for each of them, and you will receive
   individual feedback on these assignments,
 

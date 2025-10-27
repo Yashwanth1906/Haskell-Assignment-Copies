@@ -1,4 +1,4 @@
 {
-  "haskell.manageHLS": "PATH"
+  "haskell.manageHLS": "PATH",
   "haskell.plugin.ghcide-completions.config.autoExtendOn": false
 }

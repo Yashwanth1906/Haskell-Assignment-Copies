@@ -31,7 +31,7 @@ executable check-assignments
     directory,
     simple-cmd,
     junit-xml,
-    hspec, QuickCheck, hspec-junit-formatter, hspec-core, random, conduit,
+    hspec, QuickCheck, hspec-core, random, conduit,
     statistics,
     tests-common,
     a, b, c, d, e, f

@@ -3,6 +3,7 @@
   // for the documentation about the extensions.json format
   "recommendations": [
     "haskell.haskell",
-    "mkhl.direnv"
+    "mkhl.direnv",
+    "jnoortheen.nix-ide"
   ]
 }

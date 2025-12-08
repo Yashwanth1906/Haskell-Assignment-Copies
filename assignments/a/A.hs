@@ -52,7 +52,9 @@ data Choice = Rock | Paper | Scissors
 -- True
 
 isPaper :: Choice -> Bool
-isPaper = error "TODO: implement isPaper"
+
+isPaper Paper = True
+isPaper _ = False
 
 
 -- The general structure for defining functions on lists is to follow
@@ -95,7 +97,9 @@ isPaper = error "TODO: implement isPaper"
 -- directly via pattern matching.
 
 null :: [a] -> Bool
-null = error "TODO: implement null"
+
+null [] = True
+null _ = False
 
 -- Task A-3:
 --
@@ -123,7 +127,9 @@ null = error "TODO: implement null"
 -- length "foo"         -- strings are lists of characters in Haskell
 
 length :: [a] -> Int
-length = error "TODO: implement length"
+
+length [] = 0
+length (_ : listWithoutFirstElement) = 1 + length listWithoutFirstElement -- Basically a recursive function..
 
 -- Task A-5:
 --
@@ -142,7 +148,8 @@ length = error "TODO: implement length"
 -- False
 
 noPaper :: [Choice] -> Bool
-noPaper = error "TODO: implement noPaper"
+noPaper []       = True
+noPaper (x:xs)   = not (isPaper x) && noPaper xs
 
 -- Task A-6:
 --
@@ -160,7 +167,9 @@ noPaper = error "TODO: implement noPaper"
 -- 102
 
 sum :: [Int] -> Int
-sum = error "TODO: implement sum"
+
+sum [] = 0
+sum (x : xs) = x + sum xs
 
 -- Task A-7:
 --
@@ -211,7 +220,12 @@ to = error "TODO: implement to"
 -- []
 
 evens :: [Int] -> [Int]
-evens = error "TODO: implement evens"
+evens [] = []
+evens (x : xs)  = 
+  if even x
+    then x : evens xs
+    else evens xs
+
 
 -- Task A-9:
 --
@@ -231,7 +245,12 @@ evens = error "TODO: implement evens"
 -- standard functions.
 
 sumEvenSquares :: [Int] -> Int
-sumEvenSquares = error "TODO: implement sumEvenSquares"
+
+sumEvenSquares [] = 0
+sumEvenSquares (x : xs) = 
+  if even x
+    then (x * x) + sumEvenSquares xs
+    else sumEvenSquares xs
 
 -- Task A-10:
 --

@@ -112,6 +112,10 @@ null _ = False
 --
 -- PLEASE ANSWER THE QUESTION HERE
 
+-- null2 is worse because it uses (==), which requires the list elements to have an Eq instance. This makes the function less general than the pattern-matching version, which works for lists of any type.
+
+-- null3 is worse because it computes length xs, which traverses the entire list even when the list is not empty. This is unnecessary work: checking whether a list is empty can be done in constant time by pattern matching on []. Thus null3 is less efficient.
+
 -- Task A-4:
 --
 -- The function 'length' should determine the length of a list.

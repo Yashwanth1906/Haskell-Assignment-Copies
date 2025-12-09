@@ -451,9 +451,12 @@ sameShape (Node left1 right1) (Node left2 right2) =
 --
 --   () :: ()
 
-sameShape' :: Tree a -> Tree b -> Bool
-sameShape' = error "something"
 
+sameShape' :: Tree a -> Tree b -> Bool
+sameShape' (Leaf _) (Leaf _) = True
+sameShape' (Node l1 r1) (Node l2 r2) =
+  sameShape' l1 l2 && sameShape' r1 r2
+sameShape' _ _ = False
 
 -- Task B-17.
 --

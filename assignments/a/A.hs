@@ -190,10 +190,12 @@ data List a = Nil | Cons a (List a)
   deriving Show
 
 from :: List a -> [a]
-from = error "TODO: implement from"
+from Nil = []
+from (Cons x xs) = x : from xs
 
 to :: [a] -> List a
-to = error "TODO: implement to"
+to [] = Nil
+to (x: xs) = Cons x (to xs)
 
 -- Task A-8:
 --
@@ -270,8 +272,15 @@ sumEvenSquares (x : xs) =
 -- >>> allEven [1,2,3]
 -- False
 
+isEven :: Int -> Bool
+
+isEven x = mod x 2 == 0
+
+
 allEven :: [Int] -> Bool
-allEven = error "TODO: implement allEven"
+
+allEven [] = True
+allEven (x : xs) = (isEven x) && allEven xs
 
 -- Task A-11:
 --
@@ -296,7 +305,10 @@ allEven = error "TODO: implement allEven"
 -- False
 
 isAscending :: [Int] -> Bool
-isAscending = error "TODO: implement isAscending"
+
+isAscending [] = True
+isAscending [_] = True
+isAscending (x:y:xs) =  x < y && isAscending (y:xs)
 
 -- Task A-12:
 --
@@ -317,7 +329,17 @@ isAscending = error "TODO: implement isAscending"
 data Nat = Zero | Suc Nat
   deriving Show
 
-fromNat = error "TODO: implement fromNat, add a type signature yourself"
+fromNat :: Nat -> Int
+
+fromNat Zero = 0
+fromNat (Suc n) = 1 + fromNat n
+
+
+toNat :: Int -> Nat
+
+toNat 0 = Zero
+toNat n = Suc (toNat (n - 1))
+
 
 -- Task A-13:
 --
@@ -328,4 +350,5 @@ fromNat = error "TODO: implement fromNat, add a type signature yourself"
 -- recursive for 'Suc', so use recursion in that case.
 
 add :: Nat -> Nat -> Nat
-add = error "TODO: implement add"
+
+add x y = toNat ((fromNat x) + (fromNat y)) 

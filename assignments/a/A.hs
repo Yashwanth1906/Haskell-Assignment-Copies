@@ -52,7 +52,9 @@ data Choice = Rock | Paper | Scissors
 -- True
 
 isPaper :: Choice -> Bool
-isPaper = error "TODO: implement isPaper"
+
+isPaper Paper = True
+isPaper _ = False
 
 
 -- The general structure for defining functions on lists is to follow
@@ -95,7 +97,9 @@ isPaper = error "TODO: implement isPaper"
 -- directly via pattern matching.
 
 null :: [a] -> Bool
-null = error "TODO: implement null"
+
+null [] = True
+null _ = False
 
 -- Task A-3:
 --
@@ -107,6 +111,10 @@ null = error "TODO: implement null"
 -- null3 xs = length xs == 0
 --
 -- PLEASE ANSWER THE QUESTION HERE
+
+-- null2 is worse because it uses (==), which requires the list elements to have an Eq instance. This makes the function less general than the pattern-matching version, which works for lists of any type.
+
+-- null3 is worse because it computes length xs, which traverses the entire list even when the list is not empty. This is unnecessary work: checking whether a list is empty can be done in constant time by pattern matching on []. Thus null3 is less efficient.
 
 -- Task A-4:
 --
@@ -123,7 +131,9 @@ null = error "TODO: implement null"
 -- length "foo"         -- strings are lists of characters in Haskell
 
 length :: [a] -> Int
-length = error "TODO: implement length"
+
+length [] = 0
+length (_ : listWithoutFirstElement) = 1 + length listWithoutFirstElement -- Basically a recursive function..
 
 -- Task A-5:
 --
@@ -142,7 +152,8 @@ length = error "TODO: implement length"
 -- False
 
 noPaper :: [Choice] -> Bool
-noPaper = error "TODO: implement noPaper"
+noPaper []       = True
+noPaper (x:xs)   = not (isPaper x) && noPaper xs
 
 -- Task A-6:
 --
@@ -160,7 +171,9 @@ noPaper = error "TODO: implement noPaper"
 -- 102
 
 sum :: [Int] -> Int
-sum = error "TODO: implement sum"
+
+sum [] = 0
+sum (x : xs) = x + sum xs
 
 -- Task A-7:
 --
@@ -181,10 +194,12 @@ data List a = Nil | Cons a (List a)
   deriving Show
 
 from :: List a -> [a]
-from = error "TODO: implement from"
+from Nil = []
+from (Cons x xs) = x : from xs
 
 to :: [a] -> List a
-to = error "TODO: implement to"
+to [] = Nil
+to (x: xs) = Cons x (to xs)
 
 -- Task A-8:
 --
@@ -211,7 +226,12 @@ to = error "TODO: implement to"
 -- []
 
 evens :: [Int] -> [Int]
-evens = error "TODO: implement evens"
+evens [] = []
+evens (x : xs)  = 
+  if even x
+    then x : evens xs
+    else evens xs
+
 
 -- Task A-9:
 --
@@ -231,7 +251,12 @@ evens = error "TODO: implement evens"
 -- standard functions.
 
 sumEvenSquares :: [Int] -> Int
-sumEvenSquares = error "TODO: implement sumEvenSquares"
+
+sumEvenSquares [] = 0
+sumEvenSquares (x : xs) = 
+  if even x
+    then (x * x) + sumEvenSquares xs
+    else sumEvenSquares xs
 
 -- Task A-10:
 --
@@ -251,8 +276,15 @@ sumEvenSquares = error "TODO: implement sumEvenSquares"
 -- >>> allEven [1,2,3]
 -- False
 
+isEven :: Int -> Bool
+
+isEven x = mod x 2 == 0
+
+
 allEven :: [Int] -> Bool
-allEven = error "TODO: implement allEven"
+
+allEven [] = True
+allEven (x : xs) = (isEven x) && allEven xs
 
 -- Task A-11:
 --
@@ -277,7 +309,10 @@ allEven = error "TODO: implement allEven"
 -- False
 
 isAscending :: [Int] -> Bool
-isAscending = error "TODO: implement isAscending"
+
+isAscending [] = True
+isAscending [_] = True
+isAscending (x:y:xs) =  x < y && isAscending (y:xs)
 
 -- Task A-12:
 --
@@ -298,7 +333,17 @@ isAscending = error "TODO: implement isAscending"
 data Nat = Zero | Suc Nat
   deriving Show
 
-fromNat = error "TODO: implement fromNat, add a type signature yourself"
+fromNat :: Nat -> Int
+
+fromNat Zero = 0
+fromNat (Suc n) = 1 + fromNat n
+
+
+toNat :: Int -> Nat
+
+toNat 0 = Zero
+toNat n = Suc (toNat (n - 1))
+
 
 -- Task A-13:
 --
@@ -308,5 +353,11 @@ fromNat = error "TODO: implement fromNat, add a type signature yourself"
 -- argument. You need only two cases. The 'Nat' type is
 -- recursive for 'Suc', so use recursion in that case.
 
+{-add :: Nat -> Nat -> Nat
+
+add x y = toNat ((fromNat x) + (fromNat y)) 
+-}
+
 add :: Nat -> Nat -> Nat
-add = error "TODO: implement add"
+add Zero     y = y
+add (Suc x)  y = Suc (add x y)

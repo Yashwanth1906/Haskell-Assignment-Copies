@@ -353,6 +353,11 @@ toNat n = Suc (toNat (n - 1))
 -- argument. You need only two cases. The 'Nat' type is
 -- recursive for 'Suc', so use recursion in that case.
 
-add :: Nat -> Nat -> Nat
+{-add :: Nat -> Nat -> Nat
 
 add x y = toNat ((fromNat x) + (fromNat y)) 
+-}
+
+add :: Nat -> Nat -> Nat
+add Zero     y = y
+add (Suc x)  y = Suc (add x y)

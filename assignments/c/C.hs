@@ -17,7 +17,11 @@ import Prelude hiding (concat, product, take)
 --
 
 product :: Num a => [a] -> a
-product = error "TODO: define product (using a strict accumulator)"
+product x = productAux 1 x
+
+productAux :: Num a => a -> [a] -> a
+productAux !acc [] = acc
+productAux !acc (x : xs) = productAux (acc * x) xs
 
 -- Task C-2.
 --
@@ -26,7 +30,7 @@ product = error "TODO: define product (using a strict accumulator)"
 --
 
 product' :: Num a => [a] -> a
-product' = error "TODO: define product' as a fold"
+product' = foldl' (*) 1
 
 -- Task C-3.
 --
@@ -59,7 +63,8 @@ product' = error "TODO: define product' as a fold"
 --
 
 countWhiteSpaceStrings :: [String] -> Int
-countWhiteSpaceStrings = error "TODO: implement countWhiteSpaceStrings as a composition of other functions"
+
+countWhiteSpaceStrings = length . filter (all isSpace)
 
 -- Task C-4.
 --
@@ -94,7 +99,11 @@ countWhiteSpaceStrings = error "TODO: implement countWhiteSpaceStrings as a comp
 --
 
 removeLongWords :: Int -> String -> String
-removeLongWords n = error "TODO: implement removeLongWords as a composition of other functions"
+
+removeLongWords n = 
+  unwords
+  . filter (\x -> length x <= n)
+  . words
 
 -- Task C-5.
 --
@@ -119,7 +128,8 @@ removeLongWords n = error "TODO: implement removeLongWords as a composition of o
 --
 
 concat :: [[a]] -> [a]
-concat = error "TODO: implement concat as a fold"
+
+concat = foldl' (++) []
 
 -- Task C-6.
 --
@@ -185,10 +195,15 @@ origin :: Pos
 origin = MkPos 0 0
 
 goDir :: Pos -> Dir -> Pos
-goDir = error "TODO: implement goDir"
+
+goDir (MkPos u v) Up = MkPos (u + 1) v
+goDir (MkPos u v) Down = MkPos (u - 1) v
+goDir (MkPos u v) Lft = MkPos (u) (v  - 1)
+goDir (MkPos u v) Rgt = MkPos (u) (v + 1)
 
 goDirs :: Pos -> [Dir] -> Pos
-goDirs = error "TODO: implement goDirs using foldl'"
+goDirs = foldl' goDir 
+
 
 -- Task C-7.
 --
@@ -210,7 +225,7 @@ goDirs = error "TODO: implement goDirs using foldl'"
 --
 
 inits :: [a] -> [[a]]
-inits = error "TODO: implement inits as a fold"
+inits = foldl' (\acc x -> acc ++ [last acc ++ [x]]) [[]]
 
 -- These are binary trees with labels in their nodes.
 
@@ -259,7 +274,10 @@ tree5 = Bin Empty 'c' tree4
 tree6 :: BinTree Char
 tree6 = Bin tree5 'd' tree4
 
-mapBinTree = error "TODO: implement mapBinTree, providing a type signature yourself"
+mapBinTree :: (a ->b) -> BinTree a -> BinTree b
+mapBinTree f Empty = Empty
+mapBinTree f (Bin left val right) = Bin (mapBinTree f left) (f val) (mapBinTree f right)
+
 
 -- Task C-9.
 --
@@ -289,7 +307,18 @@ mapBinTree = error "TODO: implement mapBinTree, providing a type signature yours
 --
 
 labelTree :: BinTree a -> BinTree (a, Int)
-labelTree = error "TODO: implement labelTree"
+labelTree t = fst (labelTreeAux 1 t)
+
+labelTreeAux :: Int -> BinTree a -> (BinTree (a, Int), Int)
+labelTreeAux n Empty = (Empty, n)
+labelTreeAux n (Bin left val right) =
+    let
+        (labeledLeft, next1) = labelTreeAux n left
+        currentNode = (val, next1)
+        (labeledRight, next2) = labelTreeAux (next1 + 1) right
+    in
+        (Bin labeledLeft currentNode labeledRight, next2)
+
 
 -- Task C-10.
 --
@@ -314,7 +343,7 @@ take n (x : xs)
   | otherwise = []
 
 take' :: Int -> [a] -> [a]
-take' = error "TODO: implement take using foldr"
+take' n xs = foldr (\x rec -> \m -> if m > 0 then x : rec (m - 1) else []) (\_ -> []) xs n
 
 -- HINTS for some of the tasks
 --

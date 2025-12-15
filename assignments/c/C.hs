@@ -99,7 +99,6 @@ countWhiteSpaceStrings = length . filter (all isSpace)
 --
 
 removeLongWords :: Int -> String -> String
-
 removeLongWords n = 
   unwords
   . filter (\x -> length x <= n)
@@ -129,7 +128,7 @@ removeLongWords n =
 
 concat :: [[a]] -> [a]
 
-concat = foldl' (++) []
+concat = foldr (++) []
 
 -- Task C-6.
 --
@@ -198,8 +197,8 @@ goDir :: Pos -> Dir -> Pos
 
 goDir (MkPos u v) Up = MkPos (u + 1) v
 goDir (MkPos u v) Down = MkPos (u - 1) v
-goDir (MkPos u v) Lft = MkPos (u) (v  - 1)
-goDir (MkPos u v) Rgt = MkPos (u) (v + 1)
+goDir (MkPos u v) Lft = MkPos u (v  - 1)
+goDir (MkPos u v) Rgt = MkPos u (v + 1)
 
 goDirs :: Pos -> [Dir] -> Pos
 goDirs = foldl' goDir 
@@ -225,7 +224,7 @@ goDirs = foldl' goDir
 --
 
 inits :: [a] -> [[a]]
-inits = foldl' (\acc x -> acc ++ [last acc ++ [x]]) [[]]
+inits = foldr (\x acc -> [] : map (x:) acc) [[]]
 
 -- These are binary trees with labels in their nodes.
 

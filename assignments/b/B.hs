@@ -220,15 +220,11 @@ table :: [(Int , String)]
 table = [(1, "x"), (2, "y"), (3, "z")]
 
 lookups :: Eq a => [a] -> [(a, b)] -> Maybe [b]
-
 lookups [] _ = Just []
 lookups (k:ks) table =
-  case lookup k table of
-    Nothing -> Nothing
-    Just v  ->
-      case lookups ks table of
-        Nothing -> Nothing
-        Just vs -> Just (v:vs)
+  liftMaybe (:) (lookup k table) (lookups ks table)
+
+
 
 
 

@@ -84,7 +84,6 @@ newtype Month = MkMonth Int
   deriving Show
 
 mkMonth :: Int -> Maybe Month
-
 mkMonth n
   | (n >= 1 && n <= 12) = Just (MkMonth n)
   | otherwise = Nothing
@@ -630,10 +629,10 @@ follow (GoRight _) (Leaf _) = Nothing
 --
 
 search :: Eq a => a -> Tree a -> Maybe Path
-search x (Leaf y)
-  | x == y    = Just End
-  | otherwise = Nothing
-
+search x (Leaf y) = 
+  case x == y of
+    True -> Just End
+    False -> Nothing
 search x (Node l r) =
   case search x l of
     Just p  -> Just (GoLeft p)

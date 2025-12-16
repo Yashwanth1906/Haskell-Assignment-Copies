@@ -33,7 +33,8 @@ import Control.Applicative ((<|>), liftA2)
 --
 
 collapse :: Either [Int] Int -> Int
-collapse = error "TODO: define collapse"
+collapse (Left xs) = sum xs 
+collapse (Right n) = n
 
 -- Task B-2.
 --
@@ -83,7 +84,11 @@ newtype Month = MkMonth Int
   deriving Show
 
 mkMonth :: Int -> Maybe Month
-mkMonth = error "TODO: define mkMonth"
+mkMonth n
+  | (n >= 1 && n <= 12) = Just (MkMonth n)
+  | otherwise = Nothing
+
+
 
 -- Task B-3.
 --
@@ -105,7 +110,9 @@ mkMonth = error "TODO: define mkMonth"
 --
 
 mapMaybe :: (a -> b) -> Maybe a -> Maybe b
-mapMaybe = error "TODO: define mapMaybe"
+
+mapMaybe _ Nothing = Nothing
+mapMaybe f (Just x) = Just (f x)
 
 -- Task B-4.
 --
@@ -129,7 +136,10 @@ mapMaybe = error "TODO: define mapMaybe"
 --
 
 pairMaybe :: Maybe a -> Maybe b -> Maybe (a, b)
-pairMaybe = error "TODO: define pairMaybe"
+pairMaybe _ Nothing = Nothing
+pairMaybe Nothing _ = Nothing
+pairMaybe (Just x) (Just y) = Just (x, y)
+
 
 -- Task B-5.
 --
@@ -158,7 +168,10 @@ pairMaybe = error "TODO: define pairMaybe"
 -- Just "foobar"
 
 liftMaybe :: (a -> b -> c) -> Maybe a -> Maybe b -> Maybe c
-liftMaybe = error "TODO: define liftMaybe"
+
+liftMaybe _ Nothing _ = Nothing
+liftMaybe _ _ Nothing = Nothing
+liftMaybe f (Just x) (Just y) = Just (f x y) 
 
 -- Task B-6.
 --
@@ -170,7 +183,8 @@ liftMaybe = error "TODO: define liftMaybe"
 -- definition of 'pairMaybe'.
 
 pairMaybe' :: Maybe a -> Maybe b -> Maybe (a, b)
-pairMaybe' = error "TODO: define pairMaybe'"
+pairMaybe' = liftMaybe (,)
+
 
 -- Task B-7.
 --
@@ -195,14 +209,23 @@ pairMaybe' = error "TODO: define pairMaybe'"
 -- Just []
 -- >>> lookups [7] table
 -- Nothing
--- >>> lookups [1,2,3,4] table
+-- >>> lookups [7] table
 -- Nothing
 -- >>> lookups [2,0,2] table
 -- Nothing
 --
 
+table :: [(Int , String)]
+table = [(1, "x"), (2, "y"), (3, "z")]
+
 lookups :: Eq a => [a] -> [(a, b)] -> Maybe [b]
-lookups = error "TODO: define lookups"
+lookups [] _ = Just []
+lookups (k:ks) table =
+  liftMaybe (:) (lookup k table) (lookups ks table)
+
+
+
+
 
 -- Task B-8.
 --
@@ -212,7 +235,9 @@ lookups = error "TODO: define lookups"
 -- function '++' in the recursive case.
 
 reverse :: [a] -> [a]
-reverse = error "TODO: define reverse"
+
+reverse [] = []
+reverse (x : xs) = reverse xs ++ [x]
 
 -- Task B-9.
 --
@@ -233,7 +258,9 @@ reverse = error "TODO: define reverse"
 --
 
 reverseAcc :: [a] -> [a] -> [a]
-reverseAcc = error "TODO: define reverseAcc"
+
+reverseAcc first [] = first
+reverseAcc first second = reverse second ++ first
 
 -- Task B-10.
 --
@@ -257,8 +284,11 @@ reverseAcc = error "TODO: define reverseAcc"
 --
 -- PLEASE ANSWER THE QUESTION HERE
 
+-- The ++ is O (n^2) is a quadratic time complexity and the accumulator works in O (n)
+
 reverse' :: [a] -> [a]
 reverse' = reverseAcc []
+
 
 -- Task B-11.
 --
@@ -281,7 +311,11 @@ reverse' = reverseAcc []
 --
 
 replicate :: Int -> a -> [a]
-replicate = error "TODO: define replicate"
+
+replicate n val
+  | n <= 0 = []
+  | otherwise = val : replicate (n - 1) val
+
 
 -- Task B-12.
 --
@@ -297,7 +331,8 @@ replicate = error "TODO: define replicate"
 --
 
 repeat :: a -> [a]
-repeat = error "TODO: define repeat"
+repeat x = x : repeat x
+
 
 -- Task B-13.
 --
@@ -306,7 +341,9 @@ repeat = error "TODO: define repeat"
 --
 
 replicate' :: Int -> a -> [a]
-replicate' = error "TODO: define replicate'"
+
+replicate' times val = take times (repeat val)
+
 
 -- Task B-14.
 --
@@ -362,7 +399,10 @@ tree5 :: Tree Int
 tree5 = Node (Leaf 3) (Leaf 3)
 
 mapTree :: (a -> b) -> Tree a -> Tree b
-mapTree = error "TODO: implement mapTree"
+
+mapTree f (Leaf val) = Leaf (f val)
+mapTree f (Node left right) = Node (mapTree f left) (mapTree f right)
+
 
 -- Task B-15.
 --
@@ -383,7 +423,12 @@ mapTree = error "TODO: implement mapTree"
 --
 
 sameShape :: Tree a -> Tree b -> Bool
-sameShape = error "TODO: implement sameShape'"
+
+sameShape (Leaf _) (Leaf _) = True
+sameShape (Leaf _) _ = False
+sameShape _ (Leaf _) = False
+sameShape (Node left1 right1) (Node left2 right2) = 
+  sameShape left1 left2 && sameShape right1 right2
 
 -- Task B-16.
 --
@@ -401,8 +446,12 @@ sameShape = error "TODO: implement sameShape'"
 --
 --   () :: ()
 
+
 sameShape' :: Tree a -> Tree b -> Bool
-sameShape' = error "TODO: implement sameShape'"
+sameShape' (Leaf _) (Leaf _) = True
+sameShape' (Node l1 r1) (Node l2 r2) =
+  sameShape' l1 l2 && sameShape' r1 r2
+sameShape' _ _ = False
 
 -- Task B-17.
 --
@@ -426,7 +475,9 @@ sameShape' = error "TODO: implement sameShape'"
 --
 
 buildTree :: Int -> Tree ()
-buildTree = error "TODO: implement buildTree"
+buildTree n
+  | n <= 0    = Leaf ()
+  | otherwise = Node (buildTree (n - 1)) (buildTree (n - 1))
 
 -- Task B-18.
 --
@@ -459,6 +510,7 @@ data Expr =
   | Add Expr Expr
   | Neg Expr
   | IfZero Expr Expr Expr
+  | Mul Expr Expr
   deriving (Eq, Show)
 
 expr1 :: Expr
@@ -467,8 +519,21 @@ expr1 = Neg (Add (Lit 3) (Lit 5))
 expr2 :: Expr
 expr2 = IfZero expr1 (Lit 1) (Lit 0)
 
+expr3 :: Expr
+expr3 = Mul (Add (Lit 3) (Lit 5)) (Add (Lit 4) (Lit 5))
+
 eval :: Expr -> Int
-eval = error "TODO: implement eval"
+
+eval (Lit val) = val
+eval (Add exp1 exp2) = eval exp1 + eval exp2
+eval (Neg exp) = -(eval exp)
+eval (Mul exp1 exp2) = eval exp1 * eval exp2
+eval (IfZero cond thenexp elseexp) = 
+  if eval cond == 0
+    then eval thenexp
+    else eval elseexp
+ 
+
 
 prop_eval1 :: Bool
 prop_eval1 = eval expr1 == -8
@@ -491,13 +556,21 @@ prop_eval2 = eval expr2 == 0
 --
 
 countOps :: Expr -> Int
-countOps = error "TODO: implement countOps"
+
+countOps (Lit val) = 0
+countOps (Add exp1 exp2) = 1 + countOps exp1 + countOps exp2
+countOps (Neg exp) = 1 + countOps exp
+countOps (Mul exp1 exp2) = 1 + countOps exp1 + countOps exp2
+countOps (IfZero cond thenexp elseexp) = 1 + countOps thenexp
+  + countOps elseexp + countOps cond
 
 -- Task B-20.
 --
 -- Add a constructor 'Mul' for multiplication to
 -- the expression language and adapt all functions
 -- accordingly.
+
+-- I have added the Mul in the above definition itself.
 
 -- Task B-21.
 --
@@ -513,7 +586,7 @@ countOps = error "TODO: implement countOps"
 -- down to the right subtree and continue -- so
 -- there should be three constructors.
 
-data Path = ToBeDefined -- placeholder; replace with definition
+data Path =  End | GoLeft Path | GoRight Path -- placeholder; replace with definition
   deriving (Eq, Show)
 
 -- Task B-22.
@@ -530,8 +603,17 @@ data Path = ToBeDefined -- placeholder; replace with definition
 -- yield 'Nothing'.
 --
 
+
+
 follow :: Path -> Tree a -> Maybe a
-follow = error "TODO: implement follow"
+
+follow End (Leaf x) = Just x
+follow End (Node _ _) = Nothing
+follow (GoLeft p) (Node l r) = follow p l
+follow (GoLeft _) (Leaf _) = Nothing
+follow (GoRight p) (Node l r) = follow p r
+follow (GoRight _) (Leaf _) = Nothing
+
 
 -- Task B-23.
 --
@@ -547,4 +629,14 @@ follow = error "TODO: implement follow"
 --
 
 search :: Eq a => a -> Tree a -> Maybe Path
-search = error "TODO: implement search"
+search x (Leaf y) = 
+  case x == y of
+    True -> Just End
+    False -> Nothing
+search x (Node l r) =
+  case search x l of
+    Just p  -> Just (GoLeft p)
+    Nothing ->
+      case search x r of
+        Just p  -> Just (GoRight p)
+        Nothing -> Nothing

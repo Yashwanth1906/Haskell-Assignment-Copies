@@ -4,11 +4,14 @@
 -- (c) 2017-2021 Andres Loeh, Well-Typed LLP
 
 {-# OPTIONS_GHC -Wall -Wno-unused-imports #-}
+{-# LANGUAGE DeriveFoldable #-}
+
 module D where
 
 import Data.List (sortBy)
 import Prelude hiding (head, tail)
 import Text.Read (readMaybe)
+
 
 -- Task D-1:
 --
@@ -37,7 +40,10 @@ data IntOrString =
   deriving (Show, Read)
 
 classify :: String -> IntOrString
-classify = error "TODO: define classify, using readMaybe"
+classify s = 
+  case readMaybe s :: Maybe Int of
+    Just n -> AnInt n
+    Nothing -> AString s
 
 -- Task D-2.
 --
@@ -61,6 +67,11 @@ classify = error "TODO: define classify, using readMaybe"
 -- >>> AString "hello" == AString ""
 -- True
 --
+
+instance Eq IntOrString where
+  AnInt x == AnInt y = x == y
+  AString _ == AString _ = True
+  _ == _ = False
 
 -- TODO: Define Eq instance for IntOrString
 
@@ -86,10 +97,13 @@ classify = error "TODO: define classify, using readMaybe"
 -- our own version here.)
 
 data NonEmpty a = a :| [a]
-  deriving Show
+  deriving (Show, Foldable)
 
-head = error "TODO: define head, give a type signature"
-tail = error "TODO: define tail, give a type signature"
+head :: NonEmpty a -> a
+head (x :| _) = x
+
+tail :: NonEmpty a -> [a]
+tail (_ :| xs) = xs
 
 -- Task D-4.
 --
@@ -98,7 +112,7 @@ tail = error "TODO: define tail, give a type signature"
 --
 
 cons :: a -> NonEmpty a -> NonEmpty a
-cons = error "TODO: define cons"
+cons x (y :| ys) = x :| (y : ys)
 
 -- Task D-5.
 --
@@ -117,13 +131,18 @@ cons = error "TODO: define cons"
 -- ['a' :| "aaa",'x' :| "x",'a' :| "aaa",'x' :| ""]
 
 group :: Eq a => [a] -> [NonEmpty a]
-group = error "TODO: define group"
+group [] = []
+group (x:xs) = let (firstGroup, rest) = span (== x) xs
+               in (x :| firstGroup) : group rest
 
 -- Task D-6.
 --
 -- Without deriving the instance, make NonEmpty an
 -- instance of the Eq class, defining equality in the
 -- same way as the derived instance would compute it.
+
+instance Eq a => Eq (NonEmpty a) where
+  (x :| xs) == (y :| ys) = x == y && xs == ys
 
 -- TODO: Define Eq instance for NonEmpty
 
@@ -133,6 +152,9 @@ group = error "TODO: define group"
 -- instance of the Functor class, which means you will
 -- have to define an fmap function for the NonEmpty
 -- datatype.
+
+instance Functor NonEmpty where
+  fmap f (x :| xs) = f x :| map f xs
 
 -- TODO: Define Functor instance for NonEmpty
 
@@ -150,6 +172,8 @@ group = error "TODO: define group"
 -- What can you say about the 'null' function?
 --
 -- PLEASE ANSWER THE QUESTIONS HERE
+--
+
 
 -- Task D-9:
 --
@@ -172,7 +196,7 @@ group = error "TODO: define group"
 --
 
 sortDescending :: Ord a => [a] -> [a]
-sortDescending = error "TODO: define sortDescending using sortBy"
+sortDescending = sortBy (flip compare)
 
 sortSnds :: Ord b => [(a,b)] -> [(a,b)]
-sortSnds = error "TODO: define sortSnds using sortBy"
+sortSnds = sortBy (\(_, b1) (_, b2) -> compare b1 b2)

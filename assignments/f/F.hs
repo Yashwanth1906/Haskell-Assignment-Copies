@@ -49,7 +49,7 @@ mkMonth i
   | otherwise         = Nothing
 
 validateMonths :: [Int] -> Maybe [Month]
-validateMonths = error "TODO: define validateMonths"
+validateMonths = mapM mkMonth
 
 -- Task F-2.
 --
@@ -82,7 +82,10 @@ validateMonths = error "TODO: define validateMonths"
 --
 
 foldM :: Monad m => (r -> a -> m r) -> r -> [a] -> m r
-foldM = error "TODO: define foldM"
+foldM _ acc []     = return acc
+foldM f acc (x:xs) = do
+  acc' <- f acc x
+  foldM f acc' xs
 
 -- Task F-3.
 --
@@ -141,7 +144,11 @@ exampleLevel =
     ]
 
 navigate :: Level -> RoomId -> [Dir] -> Maybe RoomId
-navigate = error "TODO: define navigate"
+navigate _ room [] = Just room
+navigate level room (d:ds) = do
+  Room _ exits <- M.lookup room level
+  nextRoom     <- M.lookup d exits
+  navigate level nextRoom ds
 
 -- Task F-4.
 --
@@ -166,8 +173,21 @@ parseDir = do
       parseDir
 
 play :: Level -> RoomId -> IO ()
-play =
-  error "TODO: define play"
+play level roomId = do
+  case M.lookup roomId level of
+    Nothing -> putStrLn "You are lost!"
+    Just (Room desc exits) -> do
+      putStrLn desc
+      if M.null exits
+        then putStrLn "You are stuck. Game over."
+        else do
+          dir <- parseDir
+          case M.lookup dir exits of
+            Nothing -> do
+              putStrLn "You can't go that way."
+              play level roomId
+            Just nextRoom ->
+              play level nextRoom
 
 -- Task F-5.
 --
@@ -212,7 +232,21 @@ runProgram p =
   evalState (evalProgram p) M.empty
 
 evalProgram :: Program -> State Env Int
-evalProgram = error "TODO: define evalProgram"
+evalProgram (Return e) =
+  evalExpr e
+
+evalProgram (Assign x e p) = do
+  val <- evalExpr e
+  modify (M.insert x val)
+  evalProgram p
 
 evalExpr :: Expr -> State Env Int
-evalExpr = error "TODO: define evalExpr"
+evalExpr (Lit n) = return n
+evalExpr (Var x) = do
+  env <- get
+  return (M.findWithDefault 0 x env)
+
+evalExpr (Add e1 e2) = do
+  v1 <- evalExpr e1
+  v2 <- evalExpr e2
+  return (v1 + v2)
